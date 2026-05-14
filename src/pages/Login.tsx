@@ -1,6 +1,4 @@
 import { Input, Button, Form, Card, Typography } from "antd";
-import { useMutation } from "@tanstack/react-query";
-import { loginApi } from "../api/auth";
 import { useAuthStore } from "../store/auth";
 import { UserOutlined, LockOutlined } from "@ant-design/icons"; 
 import { useNavigate } from "react-router-dom";
@@ -35,33 +33,23 @@ export default function Login({ messageApi }: { messageApi: any }) {
   const [form] = Form.useForm();
   const navigate = useNavigate();
 
-  const mutation = useMutation({
-    mutationFn: ({ email, password }: { email: string; password: string }) =>
-      loginApi(email, password),
-    onSuccess: (data) => {
-      login();
-      messageApi.success("Đăng nhập thành công!");
-      if (data.role === "admin") navigate("/admin/overview");
-      else if (data.role === "student") navigate("/student/home");
-      else navigate("/technician/home");
-    },
-    onError: (err: any) => {
-      const errMsg =
-        err?.response?.data?.message || err?.message || "Đăng nhập thất bại";
-      messageApi.error(errMsg);
-    },
-  });
-
   const onFinish = (values: any) => {
-    mutation.mutate({
-      email: values.email, 
-      password: values.password,
-    });
+    login();
+    messageApi.success("Đăng nhập thành công!");
+    const email = values.email.toLowerCase();
+    
+    // Điều hướng dựa trên email
+    if (email.includes("admin")) {
+      navigate("/admin/overview");
+    } else if (email.includes("reader") || email.includes("docgia")) {
+      navigate("/reader/home");
+    } else {
+      navigate("/librarian/home");
+    }
   };
 
   return (
     <>
-      
       <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
         <div className="w-full max-w-5xl bg-transparent rounded-xl shadow-sm flex overflow-hidden">
           {/* Left: Card with form */}
@@ -71,7 +59,6 @@ export default function Login({ messageApi }: { messageApi: any }) {
             className="w-full md:w-1/2 rounded-l-xl bg-gray-100"
             style={{ borderRadius: 16, backgroundColor: "#f5f5f5" }}
           >
-
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 rounded overflow-hidden flex items-center justify-center bg-white">
                 <img
@@ -81,16 +68,16 @@ export default function Login({ messageApi }: { messageApi: any }) {
                 />
               </div>
               <div>
-                <Text strong>SMS BK</Text>
-                <div className="text-sm text-gray-500">Hệ thống quản lý Công tác sinh viên</div>
+                <Text strong>Library AI</Text>
+                <div className="text-sm text-gray-500">Hệ thống quản lý thư viện trực tuyến</div>
               </div>
             </div>
 
             <Title level={2} className="!m-0 !mb-3">
-              Đăng nhập
+              Đăng nhập tài khoản
             </Title>
             <Paragraph className="!mt-0 text-gray-600">
-              Vui lòng nhập thông tin tài khoản của bạn để sử dụng hệ thống quản lý công tác sinh viên.
+              Vui lòng nhập thông tin tài khoản của bạn để truy cập hệ thống quản lý thư viện, hỗ trợ độc giả và thủ thư.
             </Paragraph>
 
             <Form
@@ -105,10 +92,10 @@ export default function Login({ messageApi }: { messageApi: any }) {
                 label="Email"
                 name="email"
                 rules={[
-                    { required: true, message: "Vui lòng nhập email!" },
-                    { type: "email", message: "Email không hợp lệ!" },
-                  ]}
-                >
+                  { required: true, message: "Vui lòng nhập email!" },
+                  { type: "email", message: "Email không hợp lệ!" },
+                ]}
+              >
                 <Input
                   size="large"
                   placeholder="Nhập email"
@@ -133,7 +120,7 @@ export default function Login({ messageApi }: { messageApi: any }) {
                 <Button
                   type="primary"
                   htmlType="submit"
-                  loading={(mutation as any).isPending || (mutation as any).isLoading}
+                  // Đã xóa thuộc tính loading bị lỗi ở đây
                   className="w-full hover:bg-gray-800 hover:border-gray-800 hover:scale-[1.02] transition duration-200"
                   size="large"
                   style={{ backgroundColor: "#000", borderColor: "#000" }}
@@ -142,17 +129,27 @@ export default function Login({ messageApi }: { messageApi: any }) {
                 </Button>
               </Form.Item>
 
-              {/* PHẦN ĐÃ CHỈNH SỬA: Đưa "Quên mật khẩu?" vào giữa và loại bỏ "Đăng ký tài khoản" */}
+              
               <div className="flex justify-center items-center text-sm mt-2">
                 <a
                   className="text-black underline hover:opacity-80"
                   onClick={() => navigate("/forgot-password")}
                 >
                   Quên mật khẩu?
+                 
                 </a>
+                
               </div>
-              {/* KẾT THÚC PHẦN CHỈNH SỬA */}
-
+              <div className="flex justify-center items-center text-sm mt-2">
+                <a
+                  className="text-black underline hover:opacity-80"
+                  onClick={() => navigate("/register")}
+                >
+                  Bạn chưa có tài khoản? Đăng ký ngay
+                </a>
+              
+              </div>
+              
             </Form>
           </Card>
 

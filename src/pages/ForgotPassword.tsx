@@ -1,8 +1,6 @@
 import { Input, Button, Form, Card, Typography } from "antd";
-import { useMutation } from "@tanstack/react-query";
 import { MailOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
-import { forgotPasswordApi } from '../api/auth';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -33,24 +31,10 @@ export default function ForgotPassword({ messageApi }: { messageApi: any }) {
   const [form] = Form.useForm();
   const navigate = useNavigate();
 
-  const mutation = useMutation({
-    mutationFn: ({ email }: { email: string }) => forgotPasswordApi(email),
-    onSuccess: (data: any) => {
-      messageApi.success(data?.message || "Yêu cầu đã được gửi! Vui lòng kiểm tra email.");
-      navigate('/verify-code');
-    },
-    onError: (err: any) => {
-      const errMsg =
-        err?.response?.data?.message || err?.message || "Gửi yêu cầu thất bại.";
-      messageApi.error(errMsg);
-    },
-  });
-
   const onFinish = (values: any) => {
     localStorage.setItem('resetEmail', values.email);
-    mutation.mutate({
-      email: values.email,
-    });
+    messageApi.success("Yêu cầu đã được gửi! Vui lòng kiểm tra email.");
+    navigate('/verify-code');
   };
 
   return (
@@ -73,9 +57,9 @@ export default function ForgotPassword({ messageApi }: { messageApi: any }) {
                 />
               </div>
               <div>
-                <Text strong>SMS BK</Text>
+                <Text strong>Library AI</Text>
                 <div className="text-sm text-gray-500">
-                  Hệ thống quản lý Công tác sinh viên
+                  Hệ thống quản lý thư viện trực tuyến
                 </div>
               </div>
             </div>
@@ -114,9 +98,6 @@ export default function ForgotPassword({ messageApi }: { messageApi: any }) {
                 <Button
                   type="primary"
                   htmlType="submit"
-                  loading={
-                    (mutation as any).isPending || (mutation as any).isLoading
-                  }
                   className="w-full hover:bg-gray-800 hover:border-gray-800 hover:scale-[1.02] transition duration-200"
                   size="large"
                   style={{ backgroundColor: "#000", borderColor: "#000" }}

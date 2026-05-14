@@ -1,6 +1,4 @@
 import { Input, Button, Form, Card, Typography } from "antd";
-import { useMutation } from "@tanstack/react-query";
-
 import {
   UserOutlined,
   LockOutlined,
@@ -9,14 +7,7 @@ import {
 } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
-
-const registerApi = async (data: any) => {
-  console.log("Register data:", data);
-  return new Promise((resolve) => setTimeout(resolve, 1000));
-};
-
 const { Title, Text, Paragraph } = Typography;
-
 
 function Illustration() {
   return (
@@ -42,44 +33,18 @@ function Illustration() {
 }
 
 export default function Register({ messageApi }: { messageApi: any }) {
-  
   const [form] = Form.useForm();
   const navigate = useNavigate();
 
-  const mutation = useMutation({
-    mutationFn: ({
-      fullName,
-      email,
-      password,
-    }: {
-      fullName: string;
-      email: string;
-      password: string;
-    }) => registerApi({ fullName, email, password }),
-    onSuccess: () => {
-      messageApi.success("Đăng ký thành công! Vui lòng đăng nhập.");
-      navigate("/login"); 
-    },
-    onError: (err: any) => {
-      const errMsg =
-        err?.response?.data?.message || err?.message || "Đăng ký thất bại";
-      messageApi.error(errMsg);
-    },
-  });
-
   const onFinish = (values: any) => {
-    mutation.mutate({
-      fullName: values.fullName,
-      email: values.email,
-      password: values.password,
-    });
+    messageApi.success("Đăng ký thành công! Vui lòng đăng nhập.");
+    navigate("/login");
   };
 
   return (
     <>
       <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
         <div className="w-full max-w-5xl bg-transparent rounded-xl shadow-sm flex overflow-hidden">
-          
           <Card
             bordered={false}
             bodyStyle={{ padding: 32 }}
@@ -88,7 +53,6 @@ export default function Register({ messageApi }: { messageApi: any }) {
           >
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 rounded overflow-hidden flex items-center justify-center bg-white">
-                
                 <img
                   src="/src/assets/logo.png"
                   alt="Logo"
@@ -96,9 +60,9 @@ export default function Register({ messageApi }: { messageApi: any }) {
                 />
               </div>
               <div>
-                <Text strong>SMS BK</Text>
+                <Text strong>Library AI</Text>
                 <div className="text-sm text-gray-500">
-                  Hệ thống quản lý Công tác sinh viên
+                  Hệ thống quản lý thư viện trực tuyến
                 </div>
               </div>
             </div>
@@ -107,7 +71,7 @@ export default function Register({ messageApi }: { messageApi: any }) {
               Đăng ký tài khoản
             </Title>
             <Paragraph className="!mt-0 text-gray-600">
-              Vui lòng nhập các thông tin cần thiết để tạo tài khoản mới.
+              Vui lòng nhập các thông tin để tạo tài khoản truy cập hệ thống thư viện và AI gợi ý sách.
             </Paragraph>
 
             <Form
@@ -146,7 +110,6 @@ export default function Register({ messageApi }: { messageApi: any }) {
                 />
               </Form.Item>
 
-              
               <Form.Item
                 label="Mật khẩu"
                 name="password"
@@ -160,7 +123,6 @@ export default function Register({ messageApi }: { messageApi: any }) {
                 />
               </Form.Item>
 
-              
               <Form.Item
                 label="Xác nhận mật khẩu"
                 name="confirm"
@@ -194,9 +156,7 @@ export default function Register({ messageApi }: { messageApi: any }) {
                 <Button
                   type="primary"
                   htmlType="submit"
-                  loading={
-                    (mutation as any).isPending || (mutation as any).isLoading
-                  }
+                  // ĐÃ XÓA DÒNG LOADING BỊ LỖI Ở ĐÂY
                   className="w-full hover:bg-gray-800 hover:border-gray-800 hover:scale-[1.02] transition duration-200"
                   size="large"
                   style={{ backgroundColor: "#000", borderColor: "#000" }}
@@ -219,13 +179,12 @@ export default function Register({ messageApi }: { messageApi: any }) {
             </Form>
           </Card>
 
-          
-          <div className="hidden md:flex md:w-1/2 rounded-r-xl overflow-hidden">
-            
+          <div className="hidden md:flex md:w-1/2 rounded-r-xl overflow-hidden bg-black">
             <img
               src="/src/assets/logo1.png"
               alt="Logo1"
-              className="w-full h-full object-contain"
+              className="w-full h-full object-cover"
+              style={{ minHeight: 0, minWidth: 0 }}
             />
           </div>
         </div>

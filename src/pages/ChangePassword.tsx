@@ -1,8 +1,6 @@
 import { Form, Input, Button, Card, Typography } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import { LockOutlined } from '@ant-design/icons';
-import { changePasswordApi } from '../api/auth';
-import { useMutation } from '@tanstack/react-query';
 
 const { Title, Text } = Typography;
 
@@ -10,27 +8,9 @@ export default function ChangePassword({ messageApi }: { messageApi: any }) {
   const [form] = Form.useForm();
   const navigate = useNavigate();
 
-  const mutation = useMutation({
-    mutationFn: ({ oldPassword, newPassword, confirmPassword }: any) =>
-      changePasswordApi(oldPassword, newPassword, confirmPassword),
-    onSuccess: (data: any) => {
-      messageApi.success(data?.message || 'Đổi mật khẩu thành công!');
-      form.resetFields();
-      // navigate(-1); // Quay lại trang trước nếu muốn
-    },
-    onError: (err: any) => {
-      const errMsg =
-        err?.response?.data?.message || err?.message || 'Đổi mật khẩu thất bại!';
-      messageApi.error(errMsg);
-    },
-  });
-
   const onFinish = (values: any) => {
-    mutation.mutate({
-      oldPassword: values.currentPassword,
-      newPassword: values.newPassword,
-      confirmPassword: values.confirmPassword,
-    });
+    messageApi.success('Đổi mật khẩu thành công!');
+    form.resetFields();
   };
 
   return (

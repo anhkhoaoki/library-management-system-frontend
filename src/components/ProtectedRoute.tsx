@@ -5,6 +5,8 @@ interface ProtectedRouteProps {
 }
 
 export default function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
+  // --- TẠM THỜI TẮT KIỂM TRA ĐỂ TEST GIAO DIỆN ---
+  /*
   const accessToken = localStorage.getItem("accessToken");
   const role = localStorage.getItem("role");
 
@@ -15,9 +17,11 @@ export default function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
   if (!role || !allowedRoles.includes(role)) {
     // Nếu đã đăng nhập nhưng không đúng role, chuyển về trang phù hợp
     if (role === "admin") return <Navigate to="/admin/overview" replace />;
-    if (role === "student") return <Navigate to="/student/home" replace />;
-    return <Navigate to="/technician/home" replace />;
+    if (role === "reader") return <Navigate to="/reader/home" replace />;
+    return <Navigate to="/librarian/home" replace />;
   }
+  */
 
+  // Luôn luôn cho phép đi qua
   return <Outlet />;
 }

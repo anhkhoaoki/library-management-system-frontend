@@ -43,8 +43,8 @@ export default function VerifyCode({ messageApi }: { messageApi: any }) {
               <img src="/src/assets/logo.png" alt="Logo" className="w-full h-full object-contain" />
             </div>
             <div>
-              <Text strong>SMS BK</Text>
-              <div className="text-sm text-gray-500">Hệ thống quản lý Công tác sinh viên</div>
+              <Text strong>Library AI</Text>
+              <div className="text-sm text-gray-500">Hệ thống quản lý thư viện trực tuyến</div>
             </div>
           </div>
 

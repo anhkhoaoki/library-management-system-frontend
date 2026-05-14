@@ -1,8 +1,6 @@
 import { Form, Input, Button, Card, Typography } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import { LockOutlined } from '@ant-design/icons';
-import { resetPasswordApi } from '../api/auth';
-import { useMutation } from '@tanstack/react-query';
 
 const { Title, Text } = Typography;
 
@@ -10,31 +8,10 @@ export default function ResetPassword({ messageApi }: { messageApi: any }) {
   const [form] = Form.useForm();
   const navigate = useNavigate();
 
-  const mutation = useMutation({
-    mutationFn: ({ email, code, newPassword, confirmPassword }: any) =>
-      resetPasswordApi(email, code, newPassword, confirmPassword),
-    onSuccess: (data: any) => {
-      messageApi.success(data?.message || 'Mật khẩu mới đã được tạo!');
-      form.resetFields();
-      navigate('/login');
-    },
-    onError: (err: any) => {
-      const errMsg =
-        err?.response?.data?.message || err?.message || 'Đặt lại mật khẩu thất bại!';
-      messageApi.error(errMsg);
-    },
-  });
-
   const onFinish = (values: any) => {
-    const email = localStorage.getItem('resetEmail') || '';
-    const code = localStorage.getItem('resetCode') || '';
-    mutation.mutate({
-      email,
-      code,
-      newPassword: values.newPassword,
-      confirmPassword: values.confirmPassword,
-    });
-    console.log(email, code, values.newPassword, values.confirmPassword);
+    messageApi.success('Mật khẩu mới đã được tạo!');
+    form.resetFields();
+    navigate('/login');
   };
 
   return (

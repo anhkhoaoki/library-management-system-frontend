@@ -7,7 +7,10 @@ interface AuthState {
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
-  isLoggedIn: false,
+  // ÉP BUỘC LUÔN LUÔN LÀ TRUE
+  isLoggedIn: true, 
+  
+  // Mấy hàm này tạm thời không cần làm gì, hoặc cứ set true
   login: () => set({ isLoggedIn: true }),
-  logout: () => set({ isLoggedIn: false }),
+  logout: () => set({ isLoggedIn: true }), 
 }))

@@ -91,19 +91,19 @@ export async function logoutApi() {
   localStorage.removeItem("refreshToken");
 }
 
-// Tạo tài khoản chuyên viên
-export async function createTechnicianApi(email: string) {
+// Tạo tài khoản thủ thư
+export async function createLibrarianApi(email: string) {
   const accessToken = localStorage.getItem('accessToken');
-  const response = await api.post('/auth/create-technician', { email }, {
+  const response = await api.post('/auth/create-librarian', { email }, {
     headers: { Authorization: `Bearer ${accessToken}` }
   });
   return response.data;
 }
 
-// Tạo tài khoản sinh viên (bổ sung fullName)
-export async function createStudentApi(email: string, fullName: string) {
+// Tạo tài khoản độc giả (bổ sung fullName)
+export async function createReaderApi(email: string, fullName: string) {
   const accessToken = localStorage.getItem('accessToken');
-  const response = await api.post('/auth/create-student', { email, fullName }, {
+  const response = await api.post('/auth/create-reader', { email, fullName }, {
     headers: { Authorization: `Bearer ${accessToken}` }
   });
   return response.data;
